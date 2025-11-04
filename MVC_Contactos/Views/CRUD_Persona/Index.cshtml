@@ -1,0 +1,38 @@
+@model List<MVC_Contactos.Models.ModeloPersona>
+
+
+@{
+    ViewBag.titulo = "Administracion de Persona";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@ViewBag.titulo</h2>
+
+<a href="/CRUD_Persona/Nuevo" class="btn btn-primary">NUEVO</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>PersonId</th>
+            <th>Nombre</th>
+            <th>Telefono</th>
+            <th>Email</th>
+            <th>ACCIONES</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(ModelIdem => item.PersonaId) </td>
+                <td>@Html.DisplayFor(ModelIdem => item.Nombre)</td>
+                <td>@Html.DisplayFor(ModelIdem => item.Telefono)</td>
+                <td>@Html.DisplayFor(ModelIdem => item.Email)</td>
+                <td>
+                    <a asp-controller="CRUD_Persona" asp-action="Editar" asp-route-id="@item.PersonaId" class="btn btn-success">EDITAR</a>
+                    <a asp-controller="CRUD_Persona" asp-action="Borrar" asp-route-id="@item.PersonaId" class="btn btn-danger">BORRAR</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

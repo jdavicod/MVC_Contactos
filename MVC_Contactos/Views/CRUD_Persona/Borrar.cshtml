@@ -1,0 +1,21 @@
+﻿@model MVC_Contactos.Models.ModeloPersona
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Eliminar Persona</h2>
+
+<div>
+    <form asp-controller="CRUD_Persona" asp-action="Borrar" asp-route-id="@Model.PersonaId" method="post">
+        <input type="hidden" name="PersonaId" value="@Model.PersonaId" />
+        <p>¿Está seguro que desea eliminar a la persona?</p>
+        <p>ID: @Model.PersonaId</p>
+        <p>Nombre: @Model.Nombre</p>
+        <p>Teléfono: @Model.Telefono</p>
+        <p>Email: @Model.Email</p>
+
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

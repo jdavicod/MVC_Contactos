@@ -1,0 +1,27 @@
+﻿@model MVC_Contactos.Models.ModeloPersona
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Editar</h2>
+
+<div>
+    <form asp-controller="CRUD_Persona" asp-action="Editar" asp-route-id="@Model.PersonaId" method="post">
+    
+
+        <input type="hidden" name="PersonaId" value="@Model.PersonaId" />
+
+        <p></p>
+        Nombre:
+        <input type="text" name="Nombre" value="@Model.Nombre" />
+        <p></p>
+        Telefono:
+        <input type="text" name="Telefono" value="@Model.Telefono" />
+        <p></p>
+        Correo:
+        <input type="text" name="Email" value="@Model.Email" />
+        <p></p>
+        <input type="submit" value="GUARDAR" class="btn btn-primary" />
+        <a class="btn btn-secondary" href="/CRUD_Persona">Retornar</a>
+    </form>
+</div>
